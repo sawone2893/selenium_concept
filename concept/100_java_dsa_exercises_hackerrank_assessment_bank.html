@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>100 Java DSA Exercises — HackerRank Assessment Bank</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'Fira Code', 'ui-monospace', 'SFMono-Regular', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* Subtle custom scrollbars */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.35);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(148, 163, 184, 0.6);
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    /* Drawer transition */
+    #drawerPanel {
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    #drawerBackdrop {
+      transition: opacity 0.2s ease;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased min-h-screen transition-colors duration-200">
+
+  <!-- Sticky Top Dashboard / Header -->
+  <header class="sticky top-0 z-30 bg-white/85 dark:bg-slate-900/85 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <!-- Brand & Title -->
+        <div class="flex items-start sm:items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center text-white font-mono font-bold text-lg shadow-md shadow-emerald-500/20 shrink-0">
+              { }
+            </div>
+            <div>
+              <h1 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 dark:text-white leading-tight">
+                100 Java DSA Exercises — HackerRank Assessment Bank
+              </h1>
+              <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-medium">
+                8 Phases • Basic to Advanced • HackerRank Style
+              </p>
+            </div>
+          </div>
+          <!-- Mobile Theme Toggle -->
+          <button id="themeToggleMobile" type="button" aria-label="Toggle theme"
+            class="lg:hidden p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+            <span class="theme-icon"></span>
+          </button>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex flex-wrap items-center gap-2">
+          <!-- Difficulty Breakdown Badges -->
+          <div class="flex items-center gap-1.5 mr-1 flex-wrap">
+            <span id="badgeEasy" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-400 border border-emerald-200/70 dark:border-emerald-500/25">
+              Easy 0/0
+            </span>
+            <span id="badgeMedium" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold bg-amber-50 text-amber-700 dark:bg-amber-500/15 dark:text-amber-400 border border-amber-200/70 dark:border-amber-500/25">
+              Med 0/0
+            </span>
+            <span id="badgeHard" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold bg-rose-50 text-rose-700 dark:bg-rose-500/15 dark:text-rose-400 border border-rose-200/70 dark:border-rose-500/25">
+              Hard 0/0
+            </span>
+          </div>
+
+          <button id="exportBtn" type="button"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3" />
+            </svg>
+            Export JSON
+          </button>
+
+          <button id="resetBtn" type="button"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-rose-50 dark:bg-rose-500/10 text-rose-700 dark:text-rose-400 hover:bg-rose-100 dark:hover:bg-rose-500/20 border border-rose-200 dark:border-rose-500/25 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            Reset
+          </button>
+
+          <button id="themeToggle" type="button" aria-label="Toggle theme"
+            class="hidden lg:inline-flex items-center justify-center p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition">
+            <span class="theme-icon"></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Overall Progress Bar -->
+      <div class="mt-4">
+        <div class="flex items-center justify-between text-xs font-semibold mb-1.5">
+          <span class="text-slate-600 dark:text-slate-300">Overall Progress</span>
+          <span class="text-emerald-600 dark:text-emerald-400 font-mono">
+            <span id="solvedCount">0</span> / 100 solved (<span id="solvedPercent">0%</span>)
+          </span>
+        </div>
+        <div class="w-full h-2.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+          <div id="progressBar" class="h-full bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <!-- Filters & Search Controls -->
+    <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm mb-6 space-y-4">
+      <!-- Top Row: Search + Difficulty + Status -->
+      <div class="flex flex-col lg:flex-row gap-3">
+        <!-- Real-time Search -->
+        <div class="relative flex-1">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+          <input id="searchInput" type="text" placeholder="Search title, description, Java signature, or phase..."
+            class="w-full pl-10 pr-9 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/50 focus:border-emerald-500 transition" />
+          <button id="clearSearchBtn" type="button" aria-label="Clear search"
+            class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Difficulty Filter -->
+        <div class="flex items-center gap-1 bg-slate-100 dark:bg-slate-950 p-1 rounded-xl border border-slate-200 dark:border-slate-800 self-start">
+          <button type="button" data-diff="All" class="diff-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition">All</button>
+          <button type="button" data-diff="Easy" class="diff-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition">Easy</button>
+          <button type="button" data-diff="Medium" class="diff-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition">Medium</button>
+          <button type="button" data-diff="Hard" class="diff-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition">Hard</button>
+        </div>
+
+        <!-- Status Filter -->
+        <div class="flex items-center gap-1 bg-slate-100 dark:bg-slate-950 p-1 rounded-xl border border-slate-200 dark:border-slate-800 self-start">
+          <button type="button" data-status="All" class="status-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition">All</button>
+          <button type="button" data-status="Solved" class="status-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition">Solved</button>
+          <button type="button" data-status="Unsolved" class="status-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition">Unsolved</button>
+          <button type="button" data-status="Revisit" class="status-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition">★ Revisit</button>
+        </div>
+      </div>
+
+      <!-- Horizontal Scrollable Phase Pills -->
+      <div id="phaseTabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </section>
+
+    <!-- Results Meta -->
+    <div class="flex items-center justify-between mb-3 px-1">
+      <p id="resultsCount" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-medium">
+        Showing 100 exercises
+      </p>
+      <p class="text-xs text-slate-400 dark:text-slate-500 hidden sm:block">
+        Click any card to view full details, copy signature &amp; save notes
+      </p>
+    </div>
+
+    <!-- Exercise Cards Container -->
+    <section id="exerciseList" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3.5">
+      <!-- Populated dynamically via JS -->
+    </section>
+
+    <!-- Empty State -->
+    <div id="emptyState" class="hidden text-center py-16 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800">
+      <div class="w-12 h-12 rounded-2xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center mx-auto mb-3 text-slate-400">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+      </div>
+      <h3 class="text-base font-semibold text-slate-900 dark:text-white">No matching exercises found</h3>
+      <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Try adjusting your search query or filters.</p>
+      <button id="clearFiltersBtn" type="button" class="mt-4 px-4 py-2 rounded-xl text-xs font-semibold bg-emerald-600 text-white hover:bg-emerald-700 transition">
+        Clear All Filters
+      </button>
+    </div>
+  </main>
+
+  <!-- Slide-over Detail Drawer -->
+  <div id="drawerBackdrop" class="fixed inset-0 z-40 bg-slate-950/60 backdrop-blur-sm opacity-0 pointer-events-none"></div>
+  <aside id="drawerPanel" class="fixed top-0 right-0 z-50 h-full w-full max-w-xl bg-white dark:bg-slate-900 border-l border-slate-200 dark:border-slate-800 shadow-2xl translate-x-full flex flex-col">
+    <!-- Drawer Header -->
+    <div class="flex items-start justify-between gap-4 p-5 border-b border-slate-200 dark:border-slate-800">
+      <div class="min-w-0">
+        <div class="flex items-center gap-2 flex-wrap mb-1.5">
+          <span id="drawerId" class="font-mono text-xs font-bold text-slate-500 dark:text-slate-400">#1</span>
+          <span id="drawerPhaseBadge" class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300"></span>
+          <span id="drawerDiffBadge" class="px-2 py-0.5 rounded-md text-[11px] font-semibold"></span>
+        </div>
+        <h2 id="drawerTitle" class="text-xl font-bold text-slate-900 dark:text-white leading-snug"></h2>
+      </div>
+      <button id="closeDrawerBtn" type="button" aria-label="Close details"
+        class="p-2 rounded-xl text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition shrink-0">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Drawer Body -->
+    <div class="flex-1 overflow-y-auto p-5 space-y-5">
+      <!-- Quick Status Actions -->
+      <div class="flex items-center gap-3 flex-wrap">
+        <button id="drawerSolvedToggle" type="button"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold border transition"></button>
+        <button id="drawerRevisitToggle" type="button"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold border transition"></button>
+      </div>
+
+      <!-- Task Description -->
+      <div>
+        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-2">Task Description</h3>
+        <p id="drawerDesc" class="text-sm leading-relaxed text-slate-700 dark:text-slate-200 bg-slate-50 dark:bg-slate-950/60 border border-slate-200/70 dark:border-slate-800 rounded-xl p-4"></p>
+      </div>
+
+      <!-- Java Method Signature -->
+      <div>
+        <div class="flex items-center justify-between mb-2">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">Java Method Signature</h3>
+          <button id="copySigBtn" type="button"
+            class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-emerald-500 hover:text-white dark:hover:bg-emerald-600 transition">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+            </svg>
+            <span id="copySigText">Copy Signature</span>
+          </button>
+        </div>
+        <pre class="overflow-x-auto rounded-xl bg-slate-900 dark:bg-slate-950 border border-slate-800 p-4 text-emerald-400 font-mono text-xs sm:text-sm leading-relaxed"><code id="drawerSig"></code></pre>
+      </div>
+
+      <!-- Constraints -->
+      <div id="drawerConstraintsWrap">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-2">Constraints</h3>
+        <div id="drawerConstraints" class="font-mono text-xs text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-500/10 border border-amber-200 dark:border-amber-500/20 rounded-xl p-3.5"></div>
+      </div>
+
+      <!-- Sample I/O -->
+      <div id="drawerSampleWrap">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-2">Sample Input / Output</h3>
+        <div id="drawerSample" class="font-mono text-xs sm:text-sm text-slate-800 dark:text-slate-200 bg-slate-100 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 rounded-xl p-3.5 break-words"></div>
+      </div>
+
+      <!-- Personal Notes -->
+      <div>
+        <div class="flex items-center justify-between mb-2">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">Notes / Approach Takeaway</h3>
+          <span id="noteSavedIndicator" class="text-[11px] font-medium text-emerald-600 dark:text-emerald-400 opacity-0 transition-opacity duration-200">Saved ✓</span>
+        </div>
+        <textarea id="drawerNotes" rows="5" placeholder="Write your pattern, time/space complexity, or edge cases to remember..."
+          class="w-full rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 p-3.5 text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/50 focus:border-emerald-500 resize-y transition"></textarea>
+      </div>
+    </div>
+
+    <!-- Drawer Footer Navigation -->
+    <div class="flex items-center justify-between p-4 border-t border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900">
+      <button id="prevProblemBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 disabled:opacity-40 transition">
+        ← Previous
+      </button>
+      <span id="drawerFooterPhase" class="text-xs font-medium text-slate-400"></span>
+      <button id="nextProblemBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 disabled:opacity-40 transition">
+        Next →
+      </button>
+    </div>
+  </aside>
+
+  <!-- Custom Reset Confirmation Modal (No native confirm/alert) -->
+  <div id="resetModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-sm w-full p-6 shadow-2xl">
+      <div class="w-11 h-11 rounded-xl bg-rose-100 dark:bg-rose-500/15 text-rose-600 dark:text-rose-400 flex items-center justify-center mb-4">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" />
+        </svg>
+      </div>
+      <h3 class="text-lg font-bold text-slate-900 dark:text-white">Reset all progress?</h3>
+      <p class="text-sm text-slate-500 dark:text-slate-400 mt-1.5">
+        This will clear all solved checkboxes, revisit bookmarks, and saved notes across all 100 exercises. This action cannot be undone.
+      </p>
+      <div class="flex items-center justify-end gap-2.5 mt-6">
+        <button id="cancelResetBtn" type="button" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+          Cancel
+        </button>
+        <button id="confirmResetBtn" type="button" class="px-4 py-2 rounded-xl text-xs font-semibold bg-rose-600 text-white hover:bg-rose-700 transition">
+          Yes, Reset Everything
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-semibold shadow-lg opacity-0 pointer-events-none transition-all duration-200"></div>
+
+  <script>
+    // =========================================================================
+    // 1. Complete Phases Metadata & Exact 100 Exercises Dataset
+    // =========================================================================
+    const PHASES = [
+      { id: 1, short: "Phase 1", name: "Foundations, Hashing & Frequency Maps" },
+      { id: 2, short: "Phase 2", name: "Arrays, Two Pointers, Sliding Window & Prefix Sum" },
+      { id: 3, short: "Phase 3", name: "Binary Search & Linked Lists" },
+      { id: 4, short: "Phase 4", name: "Stacks, Monotonic Stacks & Queues" },
+      { id: 5, short: "Phase 5", name: "Trees, BSTs & Heaps" },
+      { id: 6, short: "Phase 6", name: "Recursion, Backtracking & Greedy" },
+      { id: 7, short: "Phase 7", name: "Graphs, Topological Sort & Shortest Path" },
+      { id: 8, short: "Phase 8", name: "Dynamic Programming & Advanced Topics" }
+    ];
+
+    const EXERCISES = [
+      // Phase 1: Foundations, Hashing & Frequency Maps (1–12)
+      { id: 1, phase: 1, title: "Duplicate Element Detector", diff: "Easy", sig: "boolean hasDuplicate(int[] nums)", desc: "Return true if any value appears at least twice.", constraints: "1 <= n <= 10^5, -10^9 <= nums[i] <= 10^9", sample: "[1, 2, 3, 1] -> true" },
+      { id: 2, phase: 1, title: "Valid Anagram Check", diff: "Easy", sig: "boolean isAnagram(String s, String t)", desc: "Return true if t is an anagram of s (lowercase English letters).", constraints: "", sample: '"anagram", "nagaram" -> true' },
+      { id: 3, phase: 1, title: "First Unique Character Index", diff: "Easy", sig: "int firstUniqChar(String s)", desc: "Return the index of the first non-repeating character, or -1.", constraints: "", sample: '"leetcode" -> 0' },
+      { id: 4, phase: 1, title: "Two Sum Indices", diff: "Easy", sig: "int[] twoSum(int[] nums, int target)", desc: "Return indices of two distinct numbers summing to target.", constraints: "", sample: "[2, 7, 11, 15], target=9 -> [0, 1]" },
+      { id: 5, phase: 1, title: "Array Intersection (Unique)", diff: "Easy", sig: "int[] intersection(int[] nums1, int[] nums2)", desc: "Return unique common elements in any order.", constraints: "", sample: "[1, 2, 2, 1], [2, 2] -> [2]" },
+      { id: 6, phase: 1, title: "Isomorphic Strings", diff: "Easy", sig: "boolean isIsomorphic(String s, String t)", desc: "Return true if characters in s map one-to-one to t.", constraints: "", sample: '"egg", "add" -> true' },
+      { id: 7, phase: 1, title: "Ransom Note Feasibility", diff: "Easy", sig: "boolean canConstruct(String note, String magazine)", desc: "Check if note can be built using letters from magazine (each used once).", constraints: "", sample: '"aa", "aab" -> true' },
+      { id: 8, phase: 1, title: "Mini-Max Sum (Overflow Safe)", diff: "Easy", sig: "long[] miniMaxSum(List<Integer> arr)", desc: "Return the minimum and maximum sums of exactly n-1 elements.", constraints: "1 <= arr[i] <= 10^9", sample: "[1, 2, 3, 4, 5] -> [10, 14]" },
+      { id: 9, phase: 1, title: "Group Anagrams", diff: "Medium", sig: "List<List<String>> groupAnagrams(String[] strs)", desc: "Group strings that are anagrams of each other.", constraints: "", sample: '["eat","tea","tan","ate","nat","bat"] -> [["eat","tea","ate"],["tan","nat"],["bat"]]' },
+      { id: 10, phase: 1, title: "Top K Frequent Elements", diff: "Medium", sig: "int[] topKFrequent(int[] nums, int k)", desc: "Return the k most frequent elements in O(n log k) or O(n) time.", constraints: "", sample: "[1,1,1,2,2,3], k=2 -> [1, 2]" },
+      { id: 11, phase: 1, title: "Longest Consecutive Sequence", diff: "Medium", sig: "int longestConsecutive(int[] nums)", desc: "Length of the longest consecutive elements sequence in O(n) time.", constraints: "", sample: "[100, 4, 200, 1, 3, 2] -> 4" },
+      { id: 12, phase: 1, title: "Frequency Queries", diff: "Medium", sig: "List<Integer> freqQuery(List<int[]> queries)", desc: "Handle ops: [1,x] insert x, [2,x] delete one x, [3,z] output 1 if any value has exact frequency z, else 0.", constraints: "1 <= q <= 10^5", sample: "" },
+
+      // Phase 2: Arrays, Two Pointers, Sliding Window & Prefix Sum (13–26)
+      { id: 13, phase: 2, title: "Valid Palindrome", diff: "Easy", sig: "boolean isPalindrome(String s)", desc: "Ignore non-alphanumeric characters and case.", constraints: "", sample: '"A man, a plan, a canal: Panama" -> true' },
+      { id: 14, phase: 2, title: "Move Zeroes to End", diff: "Easy", sig: "void moveZeroes(int[] nums)", desc: "Move all 0s to the end in-place, preserving relative order of non-zero elements.", constraints: "", sample: "[0, 1, 0, 3, 12] -> [1, 3, 12, 0, 0]" },
+      { id: 15, phase: 2, title: "Best Time to Buy and Sell Stock", diff: "Easy", sig: "int maxProfit(int[] prices)", desc: "Maximum profit from one buy and one later sell.", constraints: "", sample: "[7, 1, 5, 3, 6, 4] -> 5" },
+      { id: 16, phase: 2, title: "Maximum Sum Subarray of Size K", diff: "Easy", sig: "long maxSubarraySum(int[] nums, int k)", desc: "Maximum sum of any contiguous subarray of length k.", constraints: "", sample: "[2, 1, 5, 1, 3, 2], k=3 -> 9" },
+      { id: 17, phase: 2, title: "First Negative Integer in Window K", diff: "Easy", sig: "int[] firstNegativeInWindow(int[] nums, int k)", desc: "Return first negative number in each window of size k (or 0 if none).", constraints: "", sample: "[-8, 2, 3, -6, 10], k=2 -> [-8, 0, -6, -6]" },
+      { id: 18, phase: 2, title: "Two Sum II (Sorted Input)", diff: "Medium", sig: "int[] twoSumSorted(int[] numbers, int target)", desc: "Return 1-based indices using O(1) extra space.", constraints: "", sample: "[2, 7, 11, 15], target=9 -> [1, 2]" },
+      { id: 19, phase: 2, title: "Container With Most Water", diff: "Medium", sig: "int maxArea(int[] height)", desc: "Find two lines forming a container holding the most water.", constraints: "", sample: "[1,8,6,2,5,4,8,3,7] -> 49" },
+      { id: 20, phase: 2, title: "3Sum", diff: "Medium", sig: "List<List<Integer>> threeSum(int[] nums)", desc: "Find all unique triplets that sum to 0.", constraints: "", sample: "[-1, 0, 1, 2, -1, -4] -> [[-1,-1,2],[-1,0,1]]" },
+      { id: 21, phase: 2, title: "Longest Substring Without Repeating Characters", diff: "Medium", sig: "int lengthOfLongestSubstring(String s)", desc: "Maximum length of substring with all unique chars.", constraints: "", sample: '"abcabcbb" -> 3' },
+      { id: 22, phase: 2, title: "Minimum Size Subarray Sum", diff: "Medium", sig: "int minSubArrayLen(int target, int[] nums)", desc: "Minimal length of contiguous subarray with sum >= target (positive ints).", constraints: "", sample: "target=7, [2,3,1,2,4,3] -> 2" },
+      { id: 23, phase: 2, title: "Subarray Sum Equals K", diff: "Medium", sig: "int subarraySum(int[] nums, int k)", desc: "Count contiguous subarrays summing to k (includes negative numbers).", constraints: "", sample: "[1, 1, 1], k=2 -> 2" },
+      { id: 24, phase: 2, title: "Product of Array Except Self", diff: "Medium", sig: "int[] productExceptSelf(int[] nums)", desc: "Return product of all elements except nums[i] without using division.", constraints: "", sample: "[1, 2, 3, 4] -> [24, 12, 8, 6]" },
+      { id: 25, phase: 2, title: "Trapping Rain Water", diff: "Hard", sig: "int trap(int[] height)", desc: "Compute total rainwater trapped between elevation bars.", constraints: "", sample: "[0,1,0,2,1,0,1,3,2,1,2,1] -> 6" },
+      { id: 26, phase: 2, title: "Minimum Window Substring", diff: "Hard", sig: "String minWindow(String s, String t)", desc: "Shortest substring of s containing all characters of t (with duplicates).", constraints: "", sample: '"ADOBECODEBANC", "ABC" -> "BANC"' },
+
+      // Phase 3: Binary Search & Linked Lists (27–38)
+      { id: 27, phase: 3, title: "Classic Binary Search", diff: "Easy", sig: "int search(int[] nums, int target)", desc: "Return index of target in sorted array, or -1.", constraints: "", sample: "[-1, 0, 3, 5, 9, 12], 9 -> 4" },
+      { id: 28, phase: 3, title: "Reverse Linked List", diff: "Easy", sig: "ListNode reverseList(ListNode head)", desc: "Reverse a singly linked list iteratively in O(1) space.", constraints: "", sample: "1->2->3->null -> 3->2->1->null" },
+      { id: 29, phase: 3, title: "Merge Two Sorted Lists", diff: "Easy", sig: "ListNode mergeTwoLists(ListNode l1, ListNode l2)", desc: "Splice two sorted linked lists into one sorted list.", constraints: "", sample: "1->2->4, 1->3->4 -> 1->1->2->3->4->4" },
+      { id: 30, phase: 3, title: "Linked List Cycle Detection", diff: "Easy", sig: "boolean hasCycle(ListNode head)", desc: "Detect whether a linked list contains a cycle in O(1) space.", constraints: "", sample: "3->2->0->-4 (tail to 2) -> true" },
+      { id: 31, phase: 3, title: "Middle of the Linked List", diff: "Easy", sig: "ListNode middleNode(ListNode head)", desc: "Return the middle node (second middle if even length).", constraints: "", sample: "1->2->3->4->5 -> 3->4->5" },
+      { id: 32, phase: 3, title: "Find First and Last Position", diff: "Medium", sig: "int[] searchRange(int[] nums, int target)", desc: "Return starting and ending indices of target in O(log n).", constraints: "", sample: "[5,7,7,8,8,10], 8 -> [3, 4]" },
+      { id: 33, phase: 3, title: "Search in Rotated Sorted Array", diff: "Medium", sig: "int searchRotated(int[] nums, int target)", desc: "Find target in a rotated sorted array with distinct elements.", constraints: "", sample: "[4,5,6,7,0,1,2], 0 -> 4" },
+      { id: 34, phase: 3, title: "Koko Eating Bananas (Binary Search on Answer)", diff: "Medium", sig: "int minEatingSpeed(int[] piles, int h)", desc: "Minimum integer eating speed k to finish all piles in h hours.", constraints: "", sample: "[3, 6, 7, 11], h=8 -> 4" },
+      { id: 35, phase: 3, title: "Capacity To Ship Packages Within D Days", diff: "Medium", sig: "int shipWithinDays(int[] weights, int days)", desc: "Minimum ship weight capacity to ship packages in order within days.", constraints: "", sample: "[1,2,3,4,5,6,7,8,9,10], days=5 -> 15" },
+      { id: 36, phase: 3, title: "Remove Nth Node From End", diff: "Medium", sig: "ListNode removeNthFromEnd(ListNode head, int n)", desc: "Remove the nth node from the end in a single pass.", constraints: "", sample: "1->2->3->4->5, n=2 -> 1->2->3->5" },
+      { id: 37, phase: 3, title: "Reorder List", diff: "Medium", sig: "void reorderList(ListNode head)", desc: "Reorder L0->L1->...->Ln to L0->Ln->L1->Ln-1...", constraints: "", sample: "1->2->3->4 -> 1->4->2->3" },
+      { id: 38, phase: 3, title: "LRU Cache Design", diff: "Medium", sig: "class LRUCache { LRUCache(int cap); int get(int k); void put(int k, int v); }", desc: "Support O(1) average get and put with least-recently-used eviction.", constraints: "", sample: "" },
+
+      // Phase 4: Stacks, Monotonic Stacks & Queues (39–48)
+      { id: 39, phase: 4, title: "Valid Parentheses", diff: "Easy", sig: "boolean isValid(String s)", desc: "Check balanced (), {}, [].", constraints: "", sample: '"({[]})" -> true' },
+      { id: 40, phase: 4, title: "Next Greater Element I", diff: "Easy", sig: "int[] nextGreaterElement(int[] nums1, int[] nums2)", desc: "For each value in nums1, find the first greater value to its right in nums2.", constraints: "", sample: "[4,1,2], [1,3,4,2] -> [-1, 3, -1]" },
+      { id: 41, phase: 4, title: "Implement Queue Using Two Stacks", diff: "Easy", sig: "class MyQueue { void push(int x); int pop(); int peek(); boolean empty(); }", desc: "Achieve amortized O(1) operations.", constraints: "", sample: "" },
+      { id: 42, phase: 4, title: "Min Stack", diff: "Medium", sig: "class MinStack { void push(int v); void pop(); int top(); int getMin(); }", desc: "Retrieve minimum element in O(1) time.", constraints: "", sample: "" },
+      { id: 43, phase: 4, title: "Daily Temperatures", diff: "Medium", sig: "int[] dailyTemperatures(int[] temps)", desc: "Days to wait until a warmer temperature for each day.", constraints: "", sample: "[73,74,75,71,69,72,76,73] -> [1,1,4,2,1,1,0,0]" },
+      { id: 44, phase: 4, title: "Evaluate Reverse Polish Notation", diff: "Medium", sig: "int evalRPN(String[] tokens)", desc: "Evaluate postfix arithmetic expression (+, -, *, /).", constraints: "", sample: '["2","1","+","3","*"] -> 9' },
+      { id: 45, phase: 4, title: "Decode String", diff: "Medium", sig: "String decodeString(String s)", desc: "Expand encoded strings of the form k[encoded_string].", constraints: "", sample: '"3[a2[c]]" -> "accaccacc"' },
+      { id: 46, phase: 4, title: "Asteroid Collision", diff: "Medium", sig: "int[] asteroidCollision(int[] asteroids)", desc: "Simulate collisions where positive moves right, negative moves left.", constraints: "", sample: "[5, 10, -5] -> [5, 10]" },
+      { id: 47, phase: 4, title: "Sliding Window Maximum", diff: "Hard", sig: "int[] maxSlidingWindow(int[] nums, int k)", desc: "Return max element in every window of size k in O(n) time using a monotonic Deque.", constraints: "", sample: "[1,3,-1,-3,5,3,6,7], k=3 -> [3,3,5,5,6,7]" },
+      { id: 48, phase: 4, title: "Largest Rectangle in Histogram", diff: "Hard", sig: "int largestRectangleArea(int[] heights)", desc: "Area of the largest rectangle formed by histogram bars.", constraints: "", sample: "[2,1,5,6,2,3] -> 10" },
+
+      // Phase 5: Trees, BSTs & Heaps (49–62)
+      { id: 49, phase: 5, title: "Maximum Depth of Binary Tree", diff: "Easy", sig: "int maxDepth(TreeNode root)", desc: "Return the number of nodes along the longest root-to-leaf path.", constraints: "", sample: "" },
+      { id: 50, phase: 5, title: "Invert Binary Tree", diff: "Easy", sig: "TreeNode invertTree(TreeNode root)", desc: "Swap left and right children of every node.", constraints: "", sample: "" },
+      { id: 51, phase: 5, title: "Same Tree", diff: "Easy", sig: "boolean isSameTree(TreeNode p, TreeNode q)", desc: "Verify structural and value equality of two binary trees.", constraints: "", sample: "" },
+      { id: 52, phase: 5, title: "Symmetric Tree", diff: "Easy", sig: "boolean isSymmetric(TreeNode root)", desc: "Check if a binary tree is a mirror of itself.", constraints: "", sample: "" },
+      { id: 53, phase: 5, title: "Diameter of Binary Tree", diff: "Easy", sig: "int diameterOfBinaryTree(TreeNode root)", desc: "Length (in edges) of the longest path between any two nodes.", constraints: "", sample: "" },
+      { id: 54, phase: 5, title: "Balanced Binary Tree", diff: "Easy", sig: "boolean isBalanced(TreeNode root)", desc: "Verify left/right subtree heights differ by at most 1 for every node.", constraints: "", sample: "" },
+      { id: 55, phase: 5, title: "Binary Tree Level Order Traversal", diff: "Medium", sig: "List<List<Integer>> levelOrder(TreeNode root)", desc: "Return node values grouped level-by-level (BFS).", constraints: "", sample: "" },
+      { id: 56, phase: 5, title: "Validate Binary Search Tree", diff: "Medium", sig: "boolean isValidBST(TreeNode root)", desc: "Ensure strict left < node < right bounds across the entire tree (long min/max).", constraints: "", sample: "" },
+      { id: 57, phase: 5, title: "Kth Smallest Element in a BST", diff: "Medium", sig: "int kthSmallest(TreeNode root, int k)", desc: "Return the kth smallest value via inorder traversal.", constraints: "", sample: "" },
+      { id: 58, phase: 5, title: "Lowest Common Ancestor of a Binary Tree", diff: "Medium", sig: "TreeNode lowestCommonAncestor(TreeNode root, TreeNode p, TreeNode q)", desc: "Return the lowest node having both p and q as descendants.", constraints: "", sample: "" },
+      { id: 59, phase: 5, title: "Kth Largest Element in an Array", diff: "Medium", sig: "int findKthLargest(int[] nums, int k)", desc: "Find kth largest element using a min-heap of size k.", constraints: "", sample: "[3,2,1,5,6,4], k=2 -> 5" },
+      { id: 60, phase: 5, title: "Merge K Sorted Lists", diff: "Hard", sig: "ListNode mergeKLists(ListNode[] lists)", desc: "Merge k sorted linked lists using a PriorityQueue.", constraints: "", sample: "" },
+      { id: 61, phase: 5, title: "Find Median from Data Stream", diff: "Hard", sig: "class MedianFinder { void addNum(int num); double findMedian(); }", desc: "Maintain a max-heap (left half) and min-heap (right half) for O(log n) inserts.", constraints: "", sample: "" },
+      { id: 62, phase: 5, title: "Serialize and Deserialize Binary Tree", diff: "Hard", sig: "String serialize(TreeNode root); TreeNode deserialize(String data);", desc: "Convert a binary tree to a string and reconstruct it identically.", constraints: "", sample: "" },
+
+      // Phase 6: Recursion, Backtracking & Greedy (63–74)
+      { id: 63, phase: 6, title: "Subsets (Power Set)", diff: "Medium", sig: "List<List<Integer>> subsets(int[] nums)", desc: "Return all 2^n subsets without duplicates.", constraints: "", sample: "[1, 2, 3] -> 8 subsets" },
+      { id: 64, phase: 6, title: "Permutations", diff: "Medium", sig: "List<List<Integer>> permute(int[] nums)", desc: "Return all n! permutations of distinct integers.", constraints: "", sample: "" },
+      { id: 65, phase: 6, title: "Combination Sum", diff: "Medium", sig: "List<List<Integer>> combinationSum(int[] candidates, int target)", desc: "Return unique combinations summing to target (reuse allowed).", constraints: "", sample: "[2, 3, 6, 7], target=7 -> [[2,2,3], [7]]" },
+      { id: 66, phase: 6, title: "Generate Parentheses", diff: "Medium", sig: "List<String> generateParenthesis(int n)", desc: "Generate all well-formed parentheses strings of n pairs.", constraints: "", sample: 'n=3 -> ["((()))","(()())","(())()","()(())","()()()"]' },
+      { id: 67, phase: 6, title: "Word Search in Grid", diff: "Medium", sig: "boolean exist(char[][] board, String word)", desc: "Check if word exists via sequentially adjacent cells (no cell reuse).", constraints: "", sample: "" },
+      { id: 68, phase: 6, title: "Palindrome Partitioning", diff: "Medium", sig: "List<List<String>> partition(String s)", desc: "Return all partitions of s where every substring is a palindrome.", constraints: "", sample: "" },
+      { id: 69, phase: 6, title: "Merge Intervals", diff: "Medium", sig: "int[][] merge(int[][] intervals)", desc: "Merge all overlapping intervals after sorting by start time.", constraints: "", sample: "[[1,3],[2,6],[8,10],[15,18]] -> [[1,6],[8,10],[15,18]]" },
+      { id: 70, phase: 6, title: "Insert Interval", diff: "Medium", sig: "int[][] insert(int[][] intervals, int[] newInterval)", desc: "Insert and merge into a sorted non-overlapping interval list.", constraints: "", sample: "" },
+      { id: 71, phase: 6, title: "Non-overlapping Intervals", diff: "Medium", sig: "int eraseOverlapIntervals(int[][] intervals)", desc: "Minimum number of intervals to remove so the rest do not overlap.", constraints: "", sample: "[[1,2],[2,3],[3,4],[1,3]] -> 1" },
+      { id: 72, phase: 6, title: "Jump Game", diff: "Medium", sig: "boolean canJump(int[] nums)", desc: "Return true if you can reach the last index from index 0.", constraints: "", sample: "[2, 3, 1, 1, 4] -> true" },
+      { id: 73, phase: 6, title: "Task Queue / Minimum Total Time", diff: "Medium", sig: "long minTime(int[] batchSize, int[] processingTime, int[] numTasks)", desc: "Compute maximum queue completion time using ceiling batch formula ceil(t/b) * p.", constraints: "", sample: "" },
+      { id: 74, phase: 6, title: "N-Queens", diff: "Hard", sig: "List<List<String>> solveNQueens(int n)", desc: "Return all distinct valid placements of n non-attacking queens on an n x n board.", constraints: "", sample: "" },
+
+      // Phase 7: Graphs, Topological Sort & Shortest Path (75–86)
+      { id: 75, phase: 7, title: "Flood Fill", diff: "Easy", sig: "int[][] floodFill(int[][] image, int sr, int sc, int color)", desc: "Recolor connected component starting at (sr, sc).", constraints: "", sample: "" },
+      { id: 76, phase: 7, title: "Number of Islands", diff: "Medium", sig: "int numIslands(char[][] grid)", desc: "Count connected components of '1's in a 2D grid.", constraints: "", sample: "" },
+      { id: 77, phase: 7, title: "Max Area of Island", diff: "Medium", sig: "int maxAreaOfIsland(int[][] grid)", desc: "Return the area of the largest connected component of 1s.", constraints: "", sample: "" },
+      { id: 78, phase: 7, title: "Rotting Oranges (Multi-Source BFS)", diff: "Medium", sig: "int orangesRotting(int[][] grid)", desc: "Minimum minutes until no fresh orange remains, or -1.", constraints: "", sample: "" },
+      { id: 79, phase: 7, title: "Clone Graph", diff: "Medium", sig: "Node cloneGraph(Node node)", desc: "Return a deep copy of a connected undirected graph.", constraints: "", sample: "" },
+      { id: 80, phase: 7, title: "Pacific Atlantic Water Flow", diff: "Medium", sig: "List<List<Integer>> pacificAtlantic(int[][] heights)", desc: "Find cells from which water can flow to both oceans (reverse DFS from borders).", constraints: "", sample: "" },
+      { id: 81, phase: 7, title: "Course Schedule (Cycle Detection)", diff: "Medium", sig: "boolean canFinish(int numCourses, int[][] prerequisites)", desc: "Determine if all courses can be finished using Kahn's algorithm (BFS topological sort).", constraints: "", sample: "" },
+      { id: 82, phase: 7, title: "Course Schedule II (Topological Order)", diff: "Medium", sig: "int[] findOrder(int numCourses, int[][] prerequisites)", desc: "Return a valid ordering of courses, or empty array if a cycle exists.", constraints: "", sample: "" },
+      { id: 83, phase: 7, title: "Number of Connected Components (Union-Find)", diff: "Medium", sig: "int countComponents(int n, int[][] edges)", desc: "Count components in an undirected graph using Disjoint Set Union.", constraints: "", sample: "" },
+      { id: 84, phase: 7, title: "Redundant Connection", diff: "Medium", sig: "int[] findRedundantConnection(int[][] edges)", desc: "Return the edge that introduces a cycle in a tree-like graph.", constraints: "", sample: "" },
+      { id: 85, phase: 7, title: "Network Delay Time (Dijkstra)", diff: "Medium", sig: "int networkDelayTime(int[][] times, int n, int k)", desc: "Minimum time for a signal from node k to reach all n nodes (non-negative weights).", constraints: "", sample: "" },
+      { id: 86, phase: 7, title: "Word Ladder (Shortest Path BFS)", diff: "Hard", sig: "int ladderLength(String beginWord, String endWord, List<String> wordList)", desc: "Length of shortest transformation sequence changing one letter at a time.", constraints: "", sample: "" },
+
+      // Phase 8: Dynamic Programming & Advanced Topics (87–100)
+      { id: 87, phase: 8, title: "Climbing Stairs", diff: "Easy", sig: "int climbStairs(int n)", desc: "Distinct ways to climb n steps taking 1 or 2 steps at a time.", constraints: "", sample: "" },
+      { id: 88, phase: 8, title: "Min Cost Climbing Stairs", diff: "Easy", sig: "int minCostClimbingStairs(int[] cost)", desc: "Minimum cost to reach the top floor.", constraints: "", sample: "" },
+      { id: 89, phase: 8, title: "House Robber", diff: "Medium", sig: "int rob(int[] nums)", desc: "Maximum sum of non-adjacent elements.", constraints: "", sample: "[2, 7, 9, 3, 1] -> 12" },
+      { id: 90, phase: 8, title: "House Robber II (Circular)", diff: "Medium", sig: "int robCircular(int[] nums)", desc: "Same as above, but first and last houses are adjacent.", constraints: "", sample: "" },
+      { id: 91, phase: 8, title: "Coin Change (Unbounded Knapsack)", diff: "Medium", sig: "int coinChange(int[] coins, int amount)", desc: "Fewest coins needed to make amount, or -1.", constraints: "", sample: "[1, 2, 5], amount=11 -> 3" },
+      { id: 92, phase: 8, title: "Coin Change II (Combinations)", diff: "Medium", sig: "int change(int amount, int[] coins)", desc: "Number of combinations that make up amount.", constraints: "", sample: "" },
+      { id: 93, phase: 8, title: "Partition Equal Subset Sum (0/1 Knapsack)", diff: "Medium", sig: "boolean canPartition(int[] nums)", desc: "Check if array can be partitioned into two subsets with equal sum.", constraints: "", sample: "[1, 5, 11, 5] -> true" },
+      { id: 94, phase: 8, title: "Unique Paths (Grid DP)", diff: "Medium", sig: "int uniquePaths(int m, int n)", desc: "Paths from top-left to bottom-right moving only right or down.", constraints: "", sample: "" },
+      { id: 95, phase: 8, title: "Longest Increasing Subsequence (LIS)", diff: "Medium", sig: "int lengthOfLIS(int[] nums)", desc: "Length of longest strictly increasing subsequence (O(n^2) DP or O(n log n) binary search).", constraints: "", sample: "[10,9,2,5,3,7,101,18] -> 4" },
+      { id: 96, phase: 8, title: "Longest Common Subsequence (LCS)", diff: "Medium", sig: "int longestCommonSubsequence(String s1, String s2)", desc: "Length of the longest common subsequence of two strings.", constraints: "", sample: '"abcde", "ace" -> 3' },
+      { id: 97, phase: 8, title: "Word Break", diff: "Medium", sig: "boolean wordBreak(String s, List<String> wordDict)", desc: "Return true if s can be segmented into dictionary words.", constraints: "", sample: "" },
+      { id: 98, phase: 8, title: "Implement Trie (Prefix Tree)", diff: "Medium", sig: "class Trie { void insert(String w); boolean search(String w); boolean startsWith(String p); }", desc: "Build a prefix tree using TrieNode[26] children arrays.", constraints: "", sample: "" },
+      { id: 99, phase: 8, title: "Single Number (Bit Manipulation)", diff: "Easy", sig: "int singleNumber(int[] nums)", desc: "Find the unique element where every other appears twice in O(1) space (XOR).", constraints: "", sample: "" },
+      { id: 100, phase: 8, title: "Edit Distance (Levenshtein)", diff: "Hard", sig: "int minDistance(String word1, String word2)", desc: "Minimum insert, delete, or replace operations to convert word1 to word2.", constraints: "", sample: '"horse", "ros" -> 3' }
+    ];
+
+    // =========================================================================
+    // 2. State & localStorage Persistence
+    // =========================================================================
+    const STORAGE_KEYS = {
+      progress: "java_dsa_100_progress_v1",
+      theme: "java_dsa_100_theme_v1"
+    };
+
+    let userState = loadProgress(); // { solved: {id: true}, revisit: {id: true}, notes: {id: "..."} }
+    let filters = { search: "", phase: "All", diff: "All", status: "All" };
+    let activeExerciseId = null;
+    let noteSaveTimer = null;
+
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.progress);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            solved: parsed.solved || {},
+            revisit: parsed.revisit || {},
+            notes: parsed.notes || {}
+          };
+        }
+      } catch (e) {
+        console.warn("Failed to read progress from localStorage:", e);
+      }
+      return { solved: {}, revisit: {}, notes: {} };
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.progress, JSON.stringify(userState));
+      } catch (e) {
+        console.warn("Failed to save progress to localStorage:", e);
+      }
+    }
+
+    // =========================================================================
+    // 3. Theme Handling
+    // =========================================================================
+    const SUN_ICON = `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2m0 14v2m9-9h-2M5 12H3m15.364-6.364l-1.414 1.414M7.05 16.95l-1.414 1.414m12.728 0l-1.414-1.414M7.05 7.05L5.636 5.636M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>`;
+    const MOON_ICON = `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>`;
+
+    function applyTheme(mode) {
+      const isDark = mode === "dark";
+      document.documentElement.classList.toggle("dark", isDark);
+      document.querySelectorAll(".theme-icon").forEach(el => {
+        el.innerHTML = isDark ? SUN_ICON : MOON_ICON;
+      });
+      try {
+        localStorage.setItem(STORAGE_KEYS.theme, mode);
+      } catch (e) {}
+    }
+
+    function initTheme() {
+      let saved = null;
+      try { saved = localStorage.getItem(STORAGE_KEYS.theme); } catch (e) {}
+      if (!saved) {
+        saved = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+      }
+      applyTheme(saved);
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.contains("dark");
+      applyTheme(isDark ? "light" : "dark");
+    }
+
+    // =========================================================================
+    // 4. Utility Helpers
+    // =========================================================================
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function getPhase(phaseId) {
+      return PHASES.find(p => p.id === phaseId) || { id: phaseId, short: `Phase ${phaseId}`, name: "" };
+    }
+
+    function diffBadgeClasses(diff) {
+      if (diff === "Easy") {
+        return "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-500/15 dark:text-emerald-400 dark:border-emerald-500/25";
+      }
+      if (diff === "Medium") {
+        return "bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-500/15 dark:text-amber-400 dark:border-amber-500/25";
+      }
+      return "bg-rose-50 text-rose-700 border-rose-200 dark:bg-rose-500/15 dark:text-rose-400 dark:border-rose-500/25";
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("opacity-0", "pointer-events-none");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.add("opacity-0", "pointer-events-none");
+      }, 2200);
+    }
+
+    // =========================================================================
+    // 5. Render Functions
+    // =========================================================================
+    function updateStats() {
+      const counts = {
+        Easy: { solved: 0, total: 0 },
+        Medium: { solved: 0, total: 0 },
+        Hard: { solved: 0, total: 0 }
+      };
+      let totalSolved = 0;
+
+      for (const ex of EXERCISES) {
+        counts[ex.diff].total++;
+        if (userState.solved[ex.id]) {
+          counts[ex.diff].solved++;
+          totalSolved++;
+        }
+      }
+
+      const pct = Math.round((totalSolved / EXERCISES.length) * 100);
+      document.getElementById("solvedCount").textContent = totalSolved;
+      document.getElementById("solvedPercent").textContent = `${pct}%`;
+      document.getElementById("progressBar").style.width = `${pct}%`;
+
+      document.getElementById("badgeEasy").textContent = `Easy ${counts.Easy.solved}/${counts.Easy.total}`;
+      document.getElementById("badgeMedium").textContent = `Med ${counts.Medium.solved}/${counts.Medium.total}`;
+      document.getElementById("badgeHard").textContent = `Hard ${counts.Hard.solved}/${counts.Hard.total}`;
+    }
+
+    function renderPhaseTabs() {
+      const container = document.getElementById("phaseTabs");
+      const allActive = filters.phase === "All";
+      let html = `
+        <button type="button" data-phase="All"
+          class="phase-tab shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-semibold border transition ${
+            allActive
+              ? "bg-emerald-600 text-white border-emerald-600 shadow-sm"
+              : "bg-slate-50 dark:bg-slate-950 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-emerald-400"
+          }">
+          All Phases (100)
+        </button>
+      `;
+
+      for (const p of PHASES) {
+        const phaseExercises = EXERCISES.filter(e => e.phase === p.id);
+        const solvedInPhase = phaseExercises.filter(e => userState.solved[e.id]).length;
+        const active = String(filters.phase) === String(p.id);
+        html += `
+          <button type="button" data-phase="${p.id}" title="${escapeHtml(p.name)}"
+            class="phase-tab shrink-0 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold border transition ${
+              active
+                ? "bg-emerald-600 text-white border-emerald-600 shadow-sm"
+                : "bg-slate-50 dark:bg-slate-950 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-emerald-400"
+            }">
+            <span>${p.short}</span>
+            <span class="font-mono text-[10px] px-1.5 py-0.5 rounded-md ${
+              active ? "bg-white/20 text-white" : "bg-slate-200/80 dark:bg-slate-800 text-slate-500 dark:text-slate-400"
+            }">${solvedInPhase}/${phaseExercises.length}</span>
+          </button>
+        `;
+      }
+      container.innerHTML = html;
+
+      container.querySelectorAll(".phase-tab").forEach(btn => {
+        btn.addEventListener("click", () => {
+          filters.phase = btn.dataset.phase === "All" ? "All" : Number(btn.dataset.phase);
+          renderPhaseTabs();
+          renderExercises();
+        });
+      });
+    }
+
+    function updateFilterButtonStyles() {
+      document.querySelectorAll(".diff-btn").forEach(btn => {
+        const active = btn.dataset.diff === filters.diff;
+        btn.className = `diff-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
+          active
+            ? "bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-sm"
+            : "text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200"
+        }`;
+      });
+      document.querySelectorAll(".status-btn").forEach(btn => {
+        const active = btn.dataset.status === filters.status;
+        btn.className = `status-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
+          active
+            ? "bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-sm"
+            : "text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200"
+        }`;
+      });
+    }
+
+    function getFilteredExercises() {
+      const q = filters.search.trim().toLowerCase();
+      return EXERCISES.filter(ex => {
+        if (filters.phase !== "All" && ex.phase !== filters.phase) return false;
+        if (filters.diff !== "All" && ex.diff !== filters.diff) return false;
+        const isSolved = Boolean(userState.solved[ex.id]);
+        const isRevisit = Boolean(userState.revisit[ex.id]);
+        if (filters.status === "Solved" && !isSolved) return false;
+        if (filters.status === "Unsolved" && isSolved) return false;
+        if (filters.status === "Revisit" && !isRevisit) return false;
+
+        if (q) {
+          const p = getPhase(ex.phase);
+          const haystack = `${ex.id} ${ex.title} ${ex.desc} ${ex.sig} ${p.short} ${p.name}`.toLowerCase();
+          if (!haystack.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderExercises() {
+      const list = document.getElementById("exerciseList");
+      const empty = document.getElementById("emptyState");
+      const filtered = getFilteredExercises();
+
+      document.getElementById("resultsCount").textContent =
+        `Showing ${filtered.length} of ${EXERCISES.length} exercise${filtered.length === 1 ? "" : "s"}`;
+
+      if (filtered.length === 0) {
+        list.innerHTML = "";
+        empty.classList.remove("hidden");
+        return;
+      }
+      empty.classList.add("hidden");
+
+      list.innerHTML = filtered.map(ex => {
+        const isSolved = Boolean(userState.solved[ex.id]);
+        const isRevisit = Boolean(userState.revisit[ex.id]);
+        const hasNote = Boolean(userState.notes[ex.id] && userState.notes[ex.id].trim());
+        const phase = getPhase(ex.phase);
+
+        return `
+          <article data-id="${ex.id}" class="exercise-card group relative flex flex-col bg-white dark:bg-slate-900 rounded-2xl border ${
+            isSolved
+              ? "border-emerald-300/80 dark:border-emerald-500/35"
+              : "border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700"
+          } p-4 shadow-sm hover:shadow-md transition cursor-pointer">
+            <!-- Top Row: Checkbox, #ID, Badges, Star -->
+            <div class="flex items-start justify-between gap-2 mb-2.5">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <button type="button" data-action="toggle-solved" data-id="${ex.id}" aria-label="Mark solved"
+                  class="w-5 h-5 rounded-md border flex items-center justify-center shrink-0 transition ${
+                    isSolved
+                      ? "bg-emerald-500 border-emerald-500 text-white"
+                      : "border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-950 hover:border-emerald-500"
+                  }">
+                  ${isSolved ? `<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>` : ""}
+                </button>
+                <span class="font-mono text-xs font-bold text-slate-400 dark:text-slate-500">#${ex.id}</span>
+                <span class="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 truncate">
+                  ${phase.short}
+                </span>
+                <span class="px-2 py-0.5 rounded-md text-[10px] font-semibold border ${diffBadgeClasses(ex.diff)}">
+                  ${ex.diff}
+                </span>
+              </div>
+              <button type="button" data-action="toggle-revisit" data-id="${ex.id}" aria-label="Bookmark to revisit"
+                class="p-1 rounded-lg transition shrink-0 ${
+                  isRevisit
+                    ? "text-amber-500 hover:bg-amber-50 dark:hover:bg-amber-500/10"
+                    : "text-slate-300 dark:text-slate-600 hover:text-amber-400 hover:bg-slate-100 dark:hover:bg-slate-800"
+                }">
+                <svg class="w-4 h-4" fill="${isRevisit ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/>
+                </svg>
+              </button>
+            </div>
+
+            <!-- Title & Short Description -->
+            <h3 class="text-sm font-bold leading-snug mb-1.5 ${
+              isSolved ? "text-emerald-700 dark:text-emerald-300" : "text-slate-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400"
+            } transition">
+              ${escapeHtml(ex.title)}
+            </h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 line-clamp-2 mb-3 flex-1">
+              ${escapeHtml(ex.desc)}
+            </p>
+
+            <!-- Signature Preview Footer -->
+            <div class="flex items-center justify-between gap-2 pt-2.5 border-t border-slate-100 dark:border-slate-800/80">
+              <code class="font-mono text-[11px] text-slate-600 dark:text-slate-400 truncate">${escapeHtml(ex.sig)}</code>
+              ${hasNote ? `<span class="shrink-0 text-[10px] font-semibold text-teal-600 dark:text-teal-400 bg-teal-50 dark:bg-teal-500/10 px-1.5 py-0.5 rounded">Note</span>` : ""}
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    // =========================================================================
+    // 6. Slide-Over Drawer Logic
+    // =========================================================================
+    function openDrawer(id) {
+      const ex = EXERCISES.find(e => e.id === id);
+      if (!ex) return;
+      activeExerciseId = id;
+      const phase = getPhase(ex.phase);
+
+      document.getElementById("drawerId").textContent = `#${ex.id}`;
+      document.getElementById("drawerPhaseBadge").textContent = `${phase.short}: ${phase.name}`;
+      const diffEl = document.getElementById("drawerDiffBadge");
+      diffEl.textContent = ex.diff;
+      diffEl.className = `px-2 py-0.5 rounded-md text-[11px] font-semibold border ${diffBadgeClasses(ex.diff)}`;
+
+      document.getElementById("drawerTitle").textContent = ex.title;
+      document.getElementById("drawerDesc").textContent = ex.desc;
+      document.getElementById("drawerSig").textContent = ex.sig;
+
+      const cWrap = document.getElementById("drawerConstraintsWrap");
+      if (ex.constraints) {
+        cWrap.classList.remove("hidden");
+        document.getElementById("drawerConstraints").textContent = ex.constraints;
+      } else {
+        cWrap.classList.add("hidden");
+      }
+
+      const sWrap = document.getElementById("drawerSampleWrap");
+      if (ex.sample) {
+        sWrap.classList.remove("hidden");
+        document.getElementById("drawerSample").textContent = ex.sample;
+      } else {
+        sWrap.classList.add("hidden");
+      }
+
+      document.getElementById("drawerNotes").value = userState.notes[id] || "";
+      document.getElementById("drawerFooterPhase").textContent = `${id} / ${EXERCISES.length}`;
+      document.getElementById("prevProblemBtn").disabled = id <= 1;
+      document.getElementById("nextProblemBtn").disabled = id >= EXERCISES.length;
+
+      updateDrawerButtons();
+
+      const backdrop = document.getElementById("drawerBackdrop");
+      const panel = document.getElementById("drawerPanel");
+      backdrop.classList.remove("opacity-0", "pointer-events-none");
+      panel.classList.remove("translate-x-full");
+      document.body.style.overflow = "hidden";
+    }
+
+    function updateDrawerButtons() {
+      if (!activeExerciseId) return;
+      const isSolved = Boolean(userState.solved[activeExerciseId]);
+      const isRevisit = Boolean(userState.revisit[activeExerciseId]);
+
+      const solvedBtn = document.getElementById("drawerSolvedToggle");
+      solvedBtn.className = `inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold border transition ${
+        isSolved
+          ? "bg-emerald-600 text-white border-emerald-600 hover:bg-emerald-700"
+          : "bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:border-emerald-500"
+      }`;
+      solvedBtn.innerHTML = isSolved ? `✓ Solved` : `Mark as Solved`;
+
+      const revisitBtn = document.getElementById("drawerRevisitToggle");
+      revisitBtn.className = `inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold border transition ${
+        isRevisit
+          ? "bg-amber-500 text-white border-amber-500 hover:bg-amber-600"
+          : "bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:border-amber-400"
+      }`;
+      revisitBtn.innerHTML = isRevisit ? `★ Bookmarked` : `☆ Revisit Later`;
+    }
+
+    function closeDrawer() {
+      const backdrop = document.getElementById("drawerBackdrop");
+      const panel = document.getElementById("drawerPanel");
+      backdrop.classList.add("opacity-0", "pointer-events-none");
+      panel.classList.add("translate-x-full");
+      document.body.style.overflow = "";
+      activeExerciseId = null;
+    }
+
+    function toggleSolved(id) {
+      if (userState.solved[id]) {
+        delete userState.solved[id];
+      } else {
+        userState.solved[id] = true;
+      }
+      saveProgress();
+      updateStats();
+      renderPhaseTabs();
+      renderExercises();
+      if (activeExerciseId === id) updateDrawerButtons();
+    }
+
+    function toggleRevisit(id) {
+      if (userState.revisit[id]) {
+        delete userState.revisit[id];
+      } else {
+        userState.revisit[id] = true;
+      }
+      saveProgress();
+      renderExercises();
+      if (activeExerciseId === id) updateDrawerButtons();
+    }
+
+    // Copy signature using fallback execCommand for iframe compatibility
+    function copySignature() {
+      const text = document.getElementById("drawerSig").textContent;
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        document.getElementById("copySigText").textContent = "Copied!";
+        showToast("Java signature copied to clipboard");
+        setTimeout(() => {
+          document.getElementById("copySigText").textContent = "Copy Signature";
+        }, 1600);
+      } catch (e) {
+        showToast("Unable to copy automatically");
+      }
+      document.body.removeChild(ta);
+    }
+
+    function exportProgressJson() {
+      const payload = {
+        exportedAt: new Date().toISOString(),
+        totalExercises: EXERCISES.length,
+        solvedCount: Object.keys(userState.solved).length,
+        solvedIds: Object.keys(userState.solved).map(Number).sort((a, b) => a - b),
+        revisitIds: Object.keys(userState.revisit).map(Number).sort((a, b) => a - b),
+        notes: userState.notes
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "java-dsa-100-progress.json";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("Progress exported as JSON");
+    }
+
+    // =========================================================================
+    // 7. Event Listeners & Initialization
+    // =========================================================================
+    document.addEventListener("DOMContentLoaded", () => {
+      initTheme();
+      updateStats();
+      renderPhaseTabs();
+      updateFilterButtonStyles();
+      renderExercises();
+
+      // Theme toggles
+      document.getElementById("themeToggle").addEventListener("click", toggleTheme);
+      document.getElementById("themeToggleMobile").addEventListener("click", toggleTheme);
+
+      // Search input
+      const searchInput = document.getElementById("searchInput");
+      const clearSearchBtn = document.getElementById("clearSearchBtn");
+      searchInput.addEventListener("input", () => {
+        filters.search = searchInput.value;
+        clearSearchBtn.classList.toggle("hidden", !filters.search);
+        renderExercises();
+      });
+      clearSearchBtn.addEventListener("click", () => {
+        searchInput.value = "";
+        filters.search = "";
+        clearSearchBtn.classList.add("hidden");
+        renderExercises();
+        searchInput.focus();
+      });
+
+      // Difficulty buttons
+      document.querySelectorAll(".diff-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          filters.diff = btn.dataset.diff;
+          updateFilterButtonStyles();
+          renderExercises();
+        });
+      });
+
+      // Status buttons
+      document.querySelectorAll(".status-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          filters.status = btn.dataset.status;
+          updateFilterButtonStyles();
+          renderExercises();
+        });
+      });
+
+      // Clear all filters button in empty state
+      document.getElementById("clearFiltersBtn").addEventListener("click", () => {
+        filters = { search: "", phase: "All", diff: "All", status: "All" };
+        searchInput.value = "";
+        clearSearchBtn.classList.add("hidden");
+        renderPhaseTabs();
+        updateFilterButtonStyles();
+        renderExercises();
+      });
+
+      // Exercise card delegation
+      document.getElementById("exerciseList").addEventListener("click", (e) => {
+        const solvedBtn = e.target.closest("[data-action='toggle-solved']");
+        if (solvedBtn) {
+          e.stopPropagation();
+          toggleSolved(Number(solvedBtn.dataset.id));
+          return;
+        }
+        const revisitBtn = e.target.closest("[data-action='toggle-revisit']");
+        if (revisitBtn) {
+          e.stopPropagation();
+          toggleRevisit(Number(revisitBtn.dataset.id));
+          return;
+        }
+        const card = e.target.closest(".exercise-card");
+        if (card) {
+          openDrawer(Number(card.dataset.id));
+        }
+      });
+
+      // Drawer actions
+      document.getElementById("closeDrawerBtn").addEventListener("click", closeDrawer);
+      document.getElementById("drawerBackdrop").addEventListener("click", closeDrawer);
+      document.getElementById("drawerSolvedToggle").addEventListener("click", () => {
+        if (activeExerciseId) toggleSolved(activeExerciseId);
+      });
+      document.getElementById("drawerRevisitToggle").addEventListener("click", () => {
+        if (activeExerciseId) toggleRevisit(activeExerciseId);
+      });
+      document.getElementById("copySigBtn").addEventListener("click", copySignature);
+
+      // Drawer prev / next
+      document.getElementById("prevProblemBtn").addEventListener("click", () => {
+        if (activeExerciseId && activeExerciseId > 1) openDrawer(activeExerciseId - 1);
+      });
+      document.getElementById("nextProblemBtn").addEventListener("click", () => {
+        if (activeExerciseId && activeExerciseId < EXERCISES.length) openDrawer(activeExerciseId + 1);
+      });
+
+      // Auto-save notes
+      document.getElementById("drawerNotes").addEventListener("input", (e) => {
+        if (!activeExerciseId) return;
+        const val = e.target.value;
+        if (val.trim()) {
+          userState.notes[activeExerciseId] = val;
+        } else {
+          delete userState.notes[activeExerciseId];
+        }
+        saveProgress();
+        renderExercises();
+        const ind = document.getElementById("noteSavedIndicator");
+        ind.classList.remove("opacity-0");
+        clearTimeout(noteSaveTimer);
+        noteSaveTimer = setTimeout(() => ind.classList.add("opacity-0"), 1200);
+      });
+
+      // Keyboard Escape closes drawer/modal
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          const resetModal = document.getElementById("resetModal");
+          if (!resetModal.classList.contains("hidden")) {
+            resetModal.classList.add("hidden");
+            resetModal.classList.remove("flex");
+          } else if (activeExerciseId) {
+            closeDrawer();
+          }
+        }
+      });
+
+      // Export JSON
+      document.getElementById("exportBtn").addEventListener("click", exportProgressJson);
+
+      // Reset modal
+      const resetModal = document.getElementById("resetModal");
+      document.getElementById("resetBtn").addEventListener("click", () => {
+        resetModal.classList.remove("hidden");
+        resetModal.classList.add("flex");
+      });
+      document.getElementById("cancelResetBtn").addEventListener("click", () => {
+        resetModal.classList.add("hidden");
+        resetModal.classList.remove("flex");
+      });
+      document.getElementById("confirmResetBtn").addEventListener("click", () => {
+        userState = { solved: {}, revisit: {}, notes: {} };
+        saveProgress();
+        updateStats();
+        renderPhaseTabs();
+        renderExercises();
+        if (activeExerciseId) {
+          document.getElementById("drawerNotes").value = "";
+          updateDrawerButtons();
+        }
+        resetModal.classList.add("hidden");
+        resetModal.classList.remove("flex");
+        showToast("All progress has been reset");
+      });
+    });
+  </script>
+</body>
+</html>
